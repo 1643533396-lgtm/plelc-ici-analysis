@@ -1,0 +1,15 @@
+# Deny new files by default. Add reviewed source paths explicitly.
+*
+!.gitignore
+!README.md
+!DATA.md
+!OUTPUTS.md
+!requirements.txt
+!cohort.py
+!demo.py
+!models.py
+!prediction.py
+!summaries.py
+!treatment.py
+!run.py
+!test_analysis.py
