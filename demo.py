@@ -70,13 +70,14 @@ def build(folder):
     courses = pd.DataFrame(
         {
             "agent": r.integers(0, 11, n1),
-            "stop": r.integers(0, 7, n1),
+            "stop": r.integers(0, 9, n1),
             "days": r.integers(0, 300, n1),
             "irae": r.integers(0, 4, n1),
         }
     )
-    for name in ["dermatitis", "thyroid", "hepatitis", "lung"]:
+    for name in ["dermatitis", "thyroid", "hepatitis", "lung", "colitis"]:
         courses[name] = r.binomial(1, 0.2, n1) * (courses.irae >= 2)
+        courses["severe_" + name] = courses[name] * (courses.irae == 3)
     courses.to_csv(folder / "courses.csv", index=False)
     n2 = g.progression.sum()
     post = pd.DataFrame({"status": r.integers(0, 3, n2)})

@@ -8,7 +8,7 @@ def read(path):
     if set(g) != set(req) or g.columns.duplicated().any():
         raise ValueError("Supply only the numeric fields described in DATA.md")
     g = g.apply(pd.to_numeric, errors="raise")
-    required = req[:10] + [
+    required = req[:11] + [
         "dna2",
         "fav",
         "time",
@@ -30,7 +30,7 @@ def read(path):
         raise ValueError("Missing required fields or invalid stage/path")
     for (
         c
-    ) in "male smoke induction_chemo induction ever fav fav1 event death adj concurrent".split():
+    ) in "male smoke induction_chemo induction ever fav fav1 event death adj concurrent progression".split():
         if not g[c].dropna().isin([0, 1]).all():
             raise ValueError("Not binary: " + c)
     if not ((g.time > 0) & (g.os >= g.time) & (g.event >= g.death)).all():

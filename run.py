@@ -37,6 +37,8 @@ def main():
         + f"\nseed={args.seed} B={args.bootstrap}\n"
     )
     Analysis(g).run(out)
+    from landmark import report
+    report(g, out)
     validate(g, args.bootstrap, args.seed, out)
     from summaries import summarize
 

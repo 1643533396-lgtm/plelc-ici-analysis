@@ -2,7 +2,11 @@
 
 Analysis code for *Immune checkpoint inhibition after definitive local therapy for stage II–III pulmonary lymphoepithelioma-like carcinoma: a multicenter retrospective cohort study*.
 
-This is a reproducibility implementation reconstructed from the analysis specifications during revision. It starts with a curated, analysis-ready cohort. It contains no study records. Clinical chart abstraction, patient linkage, eligibility adjudication and artwork production are outside this repository.
+This is a reproducibility implementation reconstructed from the analysis specifications during revision. It starts with a curated, analysis-ready cohort. It contains no study records. Clinical chart abstraction, patient linkage, eligibility adjudication and final publication artwork production are outside this repository.
+
+## Revision workflow
+
+Use the current DATA.md schema. Earlier treatment inputs need separate organ-specific high-grade indicators, colitis and revised status coding. Preserve the raw dose-date difference as input. The default seed defines this implementation and does not establish the random draws used in prior analyses. No clinical data are bundled.
 
 ## Quick start
 
@@ -48,7 +52,7 @@ Use the same Python package versions and input row order for comparison. The rev
 * Follow-up starts at the later t2 blood draw or imaging assessment. Patients starting ICI on that date are exposed immediately. Others switch at first dose. Each split preserves total time and event counts. Efron ties are handled by lifelines. The primary model adjusts for categorical stage and local therapy. For OS, stage is dichotomized.
 * Landmark analyses retain patients observed event-free beyond the landmark. Group assignment is fixed at that date. Later starters stay in the group not yet treated. These unadjusted estimates are conditional. Fixed-receipt propensity analyses do not address delayed initiation. T and N use indicators for propensity estimation and numerical categories in extended RT models.
 * A missing measurement is not a negative result. Ordinal trajectory models omit rebound. The three pairwise trajectory comparisons and the three paired DNA comparisons use separate Holm adjustments. Subgroup tests are exploratory. Inspect diagnostics.csv for sparse strata, unstable estimates and convergence warnings. An absent model is not evidence of no association.
-* Read [OUTPUTS.md](OUTPUTS.md) before comparing results. This repository computes analysis estimates, not final publication figures or formatted journal tables. Some supplementary diagnostics, including weighted standardized differences and bootstrap intervals, remain implementation-dependent.
+* Read [OUTPUTS.md](OUTPUTS.md) before comparing results. The day-42 KM plot is provided for verification. This repository computes analysis estimates, not final publication figures or formatted journal tables. Some supplementary diagnostics, including weighted standardized differences and bootstrap intervals, remain implementation-dependent.
 
 ## Data governance
 

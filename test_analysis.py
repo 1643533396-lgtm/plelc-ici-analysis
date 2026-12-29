@@ -70,5 +70,36 @@ class AnalysisTests(unittest.TestCase):
         self.assertEqual(r["count"].sum(), r.denominator.iloc[0])
 
 
+    def test_landmark_edges(self):
+        from landmark import classify
+        g = pd.DataFrame({"time": [42, 43, 44, 45], "delay": [0, 42, 43, np.nan]})
+        a = classify(g)
+        self.assertEqual(a.time.tolist(), [1, 2, 3])
+        self.assertEqual(a.started.tolist(), [True, False, False])
+
+    def test_composites_and_days(self):
+        a = pd.read_csv(self.folder / "courses.csv").head(4) * 0
+        a["days"] = [0, 2, 4, np.nan]
+        a["stop"] = [2, 7, 8, 0]
+        a.loc[0, ["irae", "colitis", "severe_colitis"]] = [3, 1, 1]
+        a.to_csv(self.folder / "courses.csv", index=False)
+        out = self.folder / "test"
+        tabulate(self.folder / "courses.csv", self.folder / "post.csv", out)
+        v = pd.read_csv(out / "treatment.csv").set_index("code")
+        self.assertEqual(v.at["ended", "count"], 2)
+        self.assertEqual(v.at["ended_or_interrupted", "count"], 3)
+        self.assertEqual(v.at["ae_including_interruption", "count"], 2)
+        d = pd.read_csv(out / "duration_days.csv", index_col=0)
+        self.assertEqual(d.iloc[:, 0].loc[["count", "min", "50%"]].tolist(), [3, 1, 3])
+
+    def test_invalid_organ_grade(self):
+        path = self.folder / "courses.csv"
+        a = pd.read_csv(path)
+        a.loc[0, ["irae", "lung", "severe_lung"]] = [3, 0, 1]
+        a.to_csv(path, index=False)
+        with self.assertRaises(ValueError):
+            tabulate(path, self.folder / "post.csv", self.folder / "test")
+
+
 if __name__ == "__main__":
     unittest.main()

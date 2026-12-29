@@ -8,3 +8,8 @@
 - Bootstrap validation resamples participants with replacement, fitting both models to identical resamples. Optimism is mean training-minus-original C. Percentile intervals on apparent differences do not quantify uncertainty for optimism-corrected differences.
 - treatment.csv reports counts and percentages over the entire applicable population, including unknowns. duration_days.csv summarizes usable intervals only. Stopping for any toxicity and occurrence of an immune-related event are different variables.
 - Clinical diagnostics, suppressed estimates and small subgroups require human review. Do not distribute results automatically.
+
+### Revision outputs
+- landmark42.csv and landmark42.pdf: conditional Kaplan–Meier estimates from day 42 after paired assessment. The first consolidation dose on or before day 42 defines initiation. Time must exceed 42 days. Confidence intervals are log-log intervals. At risk means observed through the horizon. The two-sided log-rank comparison uses all remaining follow-up.
+- pathways.csv and models.csv: treatment-path counts and stage-adjusted Cox models. Surgical includes both surgical paths. CRT denotes definitive chemoradiotherapy. The favorable subset uses pathway-specific response criteria.
+- duration_days.csv uses inclusive days. treatment.csv uses all recipients or all progressors as denominator. Derived composite rows overlap component counts. For percentages within those ending or interrupting therapy use the composite denominator.

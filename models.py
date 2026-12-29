@@ -275,6 +275,11 @@ class Analysis:
                 y["time"] -= day
                 y["by"] = (y.delay <= day).astype(int)
                 self.fit(label + " day " + str(day), y, ["by"])
+        surgical = g[g.path.isin([1, 2])]
+        self.fit("Surgical risk", surgical, ["risk"] + stage)
+        self.fit("Surgical EBV", surgical, ["ebv"] + stage)
+        self.fit("Surgical favorable", surgical[surgical.fav == 1], ["ebv"] + stage)
+        self.fit("CRT EBV", crt, ["ebv"] + stage)
         self.fit("CRT favorable", crt[crt.fav == 1], ["ebv"] + stage)
         self.fit("RT fixed", rt, ["ici"] + adj)
         self.fit("RT primary", rt, ["ici"] + adj, True)
